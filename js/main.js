@@ -23,3 +23,21 @@
       }, 1800);
     });
   });
+  document.querySelectorAll('.nav-toggle').forEach(function (boton) {
+    var menu = document.getElementById(boton.getAttribute('aria-controls'));
+    if (!menu) return;
+    function plegar(abierto) {
+      menu.classList.toggle('is-open', abierto);
+      boton.setAttribute('aria-expanded', String(abierto));
+      boton.setAttribute('aria-label', abierto ? 'Cerrar menú' : 'Abrir menú');
+    }
+    boton.addEventListener('click', function () {
+      plegar(!menu.classList.contains('is-open'));
+    });
+    menu.querySelectorAll('a').forEach(function (enlace) {
+      enlace.addEventListener('click', function () { plegar(false); });
+    });
+    document.addEventListener('keydown', function (evento) {
+      if (evento.key === 'Escape') plegar(false);
+    });
+  });
